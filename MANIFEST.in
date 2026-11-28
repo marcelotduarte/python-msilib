@@ -1,5 +1,5 @@
 include Makefile
-recursive-include src *.c
-recursive-include src *.h
 graft ci
+graft src
 graft tests
+global-exclude *.py[cod]

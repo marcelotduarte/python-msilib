@@ -17,8 +17,10 @@ prek: install
 
 .PHONY: clean
 clean: uninstall
-	@rm -f .coverage* || true
-	@rm -rf build dist wheelhouse
+	@rm -rf build dist wheelhouse .coverage*
+	@rm -f src/*/bases/*-cpython-3* src/*/legacy/*-cpython-3*
+	@find . -type d -name "__pycache__" -exec rm -rf {} +
+	@find . -type f -name "*.py[co]" -delete
 	@prek cache clean -q
 
 .PHONY: install
@@ -43,16 +45,19 @@ wheel:
 	./ci/build-wheel.sh --install
 
 .PHONY: tests
-tests: wheel
+tests:
 	./ci/install-tools.sh --tests
+	@rm -rf build dist wheelhouse
+	./ci/build-wheel.sh --install
 	cp pyproject.toml $(COV_TMPDIR)/
 	cp -a tests/ $(COV_TMPDIR)/
 	cd $(COV_TMPDIR) && pytest -nauto -v || true
 
 .PHONY: cov
-cov: wheel
+cov:
 	./ci/install-tools.sh --tests
-	@rm -rf build/coverage_html_report
+	@rm -rf build dist wheelhouse
+	./ci/build-wheel.sh --install
 	cp pyproject.toml $(COV_TMPDIR)/
 	cp -a tests/ $(COV_TMPDIR)/
 	cd $(COV_TMPDIR) && coverage run || true
