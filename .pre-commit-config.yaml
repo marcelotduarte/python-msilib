@@ -23,10 +23,10 @@ repos:
     hooks:
       - id: validate-pyproject
         additional_dependencies:
-          - validate-pyproject-schema-store[all]==2026.10.23
+          - validate-pyproject-schema-store[all]==2026.11.27
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: f368fb366ff7f2f808dd324b83a6d32267799e19 # frozen: v0.17.2
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10 # frozen: v0.17.6
     hooks:
       - id: ruff-check
         args: ["--fix", "--show-fixes", "--unsafe-fixes"]
@@ -36,20 +36,18 @@ repos:
     rev: 57b21406f092110c18776e39b0bda50d37c945c8 # frozen: v2.4.3
     hooks:
       - id: codespell
-        additional_dependencies:
-          - tomli
         args: ["--ignore-words-list=lief,LIEF", "-w", "--skip=*.rtf"]
         exclude: (?x)^(src/msilib/include/pythoncapi_compat.h)$
 
   - repo: https://github.com/pre-commit/mirrors-clang-format
-    rev: 98ad4ddb9c057de2f5b9e93e44e6db959807d68c # frozen: v23.1.3
+    rev: ce4bd7270237e95464b37d808b942f02785192c4 # frozen: v23.1.5
     hooks:
       - id: clang-format
         exclude: (?x)^(src/msilib/include/pythoncapi_compat.h)$
         types_or: [c, c++]
 
   - repo: https://github.com/rbubley/mirrors-prettier
-    rev: 331f33fa4dfbcbca7c3da3620c137fde0faab273 # frozen: v3.9.10
+    rev: c035d5c3fc2ce295b961030061d09de67d9203dc # frozen: v3.10.1
     hooks:
       - id: prettier
         types_or: [yaml, markdown, html, css, scss, javascript, json]
@@ -60,13 +58,13 @@ repos:
       - id: shellcheck
 
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: 44e0d809f7977451fe65f3697106f594b0a02492 # frozen: v0.0.91
+    rev: d417594e79e318c91a554e907f6dafdbea7e3268 # frozen: v0.0.112
     hooks:
       - id: ty
         args: [--no-sync]
 
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: c92afdf2c6ca336aaa8f39e2bd8d48f62dbd8e1f # frozen: v1.31.1
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
     hooks:
       - id: zizmor
         args: ["--fix=all", "--no-progress", "-p"]
@@ -80,6 +78,7 @@ repos:
         files: ^(
           src/msilib/include/pythoncapi_compat.h|
           src/msilib/include/.*.h|src/msilib/.*.c)$
+
       - id: requirements
         name: requirements
         language: system

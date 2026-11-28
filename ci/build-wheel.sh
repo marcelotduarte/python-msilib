@@ -98,6 +98,7 @@ while [ -n "$1" ]; do
 done
 
 # Install/update uv and dev tools
+export UV_NO_SYNC="1"
 if [ "$INSTALL_TOOLS" == "1" ]; then
     "$CI_DIR/install-tools.sh" --dev
 fi
@@ -124,6 +125,7 @@ _build_sdist () {
 _build_wheel () {
     local args
     read -ra args <<<"$*"
+    rm -rf build
     rm -f "$WHEELHOUSE/$PKG_NAME"
     if [ "$IS_CONDA" == "1" ] || [ "$IS_MINGW" == "1" ]; then
         $PYTHON -m build -n -x --wheel -o wheelhouse
@@ -224,6 +226,7 @@ if [ "$INSTALL" == "1" ]; then
             PKG_CONDA="$WHEELHOUSE/conda/$LOWER_NAME/noarch/$PKG_BASENAME-pypi_0.conda"
         fi
         $CONDA_EXE remove "$NORMALIZED_NAME" --force --yes || true
+        $CONDA_EXE clean --index-cache --yes || true
         $CONDA_EXE install "$PKG_CONDA" --no-deps --yes
     else
         if [ "$IS_MINGW" == "1" ]; then

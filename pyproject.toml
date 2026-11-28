@@ -1,12 +1,12 @@
 [build-system]
 requires = [
-    "setuptools~=84.0",
+    "setuptools>=84.0,<85.0",
 ]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "python-msilib"
-version = "0.7.3"
+version = "0.7.4.dev0"
 description = "Read and write Microsoft Installer files"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -47,8 +47,8 @@ Documentation = "https://docs.python.org/3.12/library/msilib.html"
 
 [dependency-groups]
 dev = [
-    "cibuildwheel>=4.3.4",
-    "prek>=0.5.7,<0.6.0",
+    "cibuildwheel==4.3.5",
+    "prek==0.5.12",
 ]
 tests = [
     "coverage>=7.13.0",
@@ -60,6 +60,9 @@ include-package-data = true
 package-dir = {"" = "src"}
 zip-safe = false
 
+[tool.setuptools.exclude-package-data]
+"*" = ["*.pyc", "*.pyo"]
+
 [[tool.setuptools.ext-modules]]
 name = "msilib._msi"
 sources = ["src/msilib/_msi.c"]
@@ -70,12 +73,12 @@ depends = [
 libraries = ["msi","rpcrt4", "cabinet"]
 
 [tool.setuptools.packages.find]
-namespaces = false
 where = ["src"]
 
 [tool.cibuildwheel]
 build-frontend = "build[uv]"
 build-verbosity = 1
+environment = { PYTHONDONTWRITEBYTECODE="1" }
 
 [tool.coverage.html]
 directory = "build/coverage_html_report"
