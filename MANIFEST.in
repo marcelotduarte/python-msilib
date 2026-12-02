@@ -3,3 +3,4 @@ graft ci
 graft src
 graft tests
 global-exclude *.py[cod]
+global-exclude __pycache__
