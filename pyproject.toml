@@ -48,7 +48,7 @@ Documentation = "https://docs.python.org/3.12/library/msilib.html"
 [dependency-groups]
 dev = [
     "cibuildwheel==4.3.5",
-    "prek==0.5.12",
+    "prek==0.6.0",
 ]
 tests = [
     "coverage>=7.13.0",
@@ -61,7 +61,7 @@ package-dir = {"" = "src"}
 zip-safe = false
 
 [tool.setuptools.exclude-package-data]
-"*" = ["*.pyc", "*.pyo"]
+"*" = ["*.pyc", "*.pyo", "__pycache__"]
 
 [[tool.setuptools.ext-modules]]
 name = "msilib._msi"
