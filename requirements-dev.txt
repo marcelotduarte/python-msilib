@@ -1,2 +1,2 @@
-cibuildwheel==4.3.5
-prek==0.6.0
+cibuildwheel==4.4.0
+prek==0.6.2
