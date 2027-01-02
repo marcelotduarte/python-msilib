@@ -98,10 +98,10 @@ def test_directory_start_component_keyfile(
     db: _Database, tmp_path: Path
 ) -> None:
     try:
-        feature = msilib.Feature(db, 0, "Feature", "A feature", "Python")
+        feature = msilib.Feature(db, "Python", "Feature", "A feature", 0)
         cab = msilib.CAB("CAB")
         directory = msilib.Directory(
-            db, cab, None, tmp_path, "TARGETDIR", "SourceDir", 0
+            db, cab, None, tmp_path.as_posix(), "TARGETDIR", "SourceDir", 0
         )
         directory.start_component(None, feature, None, "keyfile")
     finally:
@@ -129,7 +129,7 @@ def test_large_package(db: _Database, tmp_path: Path) -> None:
         )
         feature.set_current()
         root = msilib.Directory(
-            db, cab, None, root_dir, "TARGETDIR", "SourceDir"
+            db, cab, None, root_dir.as_posix(), "TARGETDIR", "SourceDir"
         )
         db.Commit()
         todo = [root]
