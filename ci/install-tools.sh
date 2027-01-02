@@ -68,14 +68,21 @@ if [ "$IS_CONDA" == "1" ]; then
     # Cleanup
     $CONDA_EXE config --remove-key solver 2>/dev/null || true
     $CONDA_EXE config --remove channels conda-pypi 2>/dev/null || true
-    $CONDA_EXE clean --all --quiet --yes
+    $CONDA_EXE clean --all --quiet --yes 2>/dev/null || true
+    # Python
+    if ! which python &>/dev/null; then
+        $CONDA_EXE install -c conda-forge -S python --quiet --yes
+    fi
     # Install rattler-solver for faster solves
     echo "Update conda to use rattler-solver with conda-pypi plugin"
-    $CONDA_EXE install -n base "conda>=26.5" --quiet --yes
-    $CONDA_EXE config --set solver rattler
-    if ! which python &>/dev/null; then
-        $CONDA_EXE install -c conda-forge python -S -q -y
+    $CONDA_EXE install -n base "conda>=26.5.3" "conda-self>=0.3.0" --quiet --yes
+    if $CONDA_EXE self update --help | grep -q '\--allow-channel-changes'; then
+        $CONDA_EXE self update --allow-channel-changes --quiet --yes
+    else
+        $CONDA_EXE self update --quiet --yes
     fi
+    $CONDA_EXE config --set solver rattler
+
     # Packages to install
     pkgs=("python-build")
 
@@ -141,7 +148,7 @@ if [ "$IS_CONDA" == "1" ]; then
 
     echo "Install packages"
     echo "${pkgs[@]}"
-    $CONDA_EXE install -c conda-forge "${pkgs[@]}" -S -q -y
+    $CONDA_EXE install -c conda-forge -S "${pkgs[@]}" --quiet --yes
 elif [ "$IS_MINGW" == "1" ]; then
     # Packages to install
     pkgs=(
